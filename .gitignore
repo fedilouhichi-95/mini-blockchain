@@ -1,0 +1,19 @@
+# Binaires et objets
+*.o
+*.obj
+*.exe
+*.out
+blockchain
+
+# Dossiers de build
+build/
+bin/
+
+# IDE / éditeurs
+.vscode/
+.idea/
+*.swp
+
+# Système
+.DS_Store
+Thumbs.db
