@@ -4,22 +4,60 @@
 
 using namespace std;
 
-// QUESTION : Ajoute un compte au tableau banque (nom, id, soldeInitial).
-//            Retourne false si l'idCompte existe deja dans banque.
-bool creerCompte(vector<Compte>& banque, const string& nom, const string& id, double soldeInitial) {
-    return false;
-}
 
-// QUESTION : Retourne l'index du compte dont idCompte == id, ou -1 si absent.
-int trouverCompte(const vector<Compte>& banque, const string& id) {
-    return -1;
-}
+bool creerCompte(vector<Compte> &banque, const string &nom, const string &id, double soldeInitial)
+{
+    for (auto b : banque)
+    {
+        if (b.idCompte == id)
+        {
+            cout << "l'id est deja existe dans la banque" << endl;
+            return false;
+        }
+        Compte c;
+        c.idCompte = id;
+        c.proprietaire = nom;
+        c.solde = soldeInitial;
+        banque.push_back(c);
+        return true;
+    }
 
-// QUESTION : Affiche tous les comptes de facon lisible.
-void afficherComptes(const vector<Compte>& banque) {
-}
+   
+    int trouverCompte(const vector<Compte> &banque, const string &id)
+    {
+        for (int i = 0; i < banque.size(); i++)
+        {
+            if (banque[i].idCompte == id)
+            {
+                return i;
+            }
+        }
 
-// QUESTION : Retourne la somme des soldes de tous les comptes.
-double soldeTotal(const vector<Compte>& banque) {
-    return 0.0;
-}
+        return -1;
+    }
+
+  
+    void afficherComptes(const vector<Compte> &banque)
+    {
+        int i = 1;
+        for (auto b : banque)
+        {
+            cout << "compte " << i << ": " << endl;
+            cout << "id : " << banque[i].idCompte << endl;
+            cout << "nom : " << banque[i].proprietaire << endl;
+            cout << "solde : " << banque[i].solde << endl;
+            i++;
+            cout << "===============================" << endl;
+        }
+    }
+
+   
+    double soldeTotal(const vector<Compte> &banque)
+    {
+        double somme = 0.0;
+        for (auto b : banque)
+        {
+            somme += b.solde;
+        }
+        return somme;
+    }
