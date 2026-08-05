@@ -64,7 +64,13 @@ int main() {
                 cout << "Transaction : ";
                 string ligne;
                 cin >> ligne;
-                Transaction t = parserTransaction(ligne);
+                Transaction t;
+                try {
+                    t = parserTransaction(ligne);
+                } catch (const invalid_argument& e) {
+                    cout << "Transaction invalide : " << e.what() << endl;
+                    break;
+                }
                 if (executerTransaction(banque, t)) {
                     transactionsEnAttente.push_back(t);
                     cout << "Transaction acceptee et mise en attente de minage." << endl;
